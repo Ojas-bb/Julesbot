@@ -70,6 +70,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Future<void> _loadKeysAndInit() async {
     _julesApiKey = await _storage.read(key: 'jules_api_key');
     _geminiApiKey = await _storage.read(key: 'gemini_api_key');
+    final baseUrl = await _storage.read(key: 'api_base_url');
+
+    if (baseUrl != null && baseUrl.isNotEmpty) {
+      setState(() {
+        _baseUrl = baseUrl;
+      });
+    }
 
     if (_geminiApiKey != null) {
       _initGemini();
@@ -332,6 +339,7 @@ class SecureSettingsDialog extends StatefulWidget {
 class _SecureSettingsDialogState extends State<SecureSettingsDialog> {
   final _julesKeyController = TextEditingController();
   final _geminiKeyController = TextEditingController();
+  final _baseUrlController = TextEditingController();
   bool _obscureJules = true;
   bool _obscureGemini = true;
 
@@ -344,11 +352,13 @@ class _SecureSettingsDialogState extends State<SecureSettingsDialog> {
   Future<void> _loadCurrentKeys() async {
     final julesKey = await widget.storage.read(key: 'jules_api_key');
     final geminiKey = await widget.storage.read(key: 'gemini_api_key');
+    final baseUrl = await widget.storage.read(key: 'api_base_url');
 
     if (mounted) {
       setState(() {
         _julesKeyController.text = julesKey ?? '';
         _geminiKeyController.text = geminiKey ?? '';
+        _baseUrlController.text = baseUrl ?? '';
       });
     }
   }
@@ -356,6 +366,7 @@ class _SecureSettingsDialogState extends State<SecureSettingsDialog> {
   Future<void> _saveKeys() async {
     await widget.storage.write(key: 'jules_api_key', value: _julesKeyController.text);
     await widget.storage.write(key: 'gemini_api_key', value: _geminiKeyController.text);
+    await widget.storage.write(key: 'api_base_url', value: _baseUrlController.text);
 
     if (mounted) {
       Navigator.of(context).pop();
@@ -372,6 +383,18 @@ class _SecureSettingsDialogState extends State<SecureSettingsDialog> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            TextField(
+              controller: _baseUrlController,
+              style: const TextStyle(color: Colors.white),
+              decoration: const InputDecoration(
+                labelText: 'API Base URL',
+                labelStyle: TextStyle(color: Colors.cyanAccent),
+                hintText: 'http://<IP>:8080',
+                hintStyle: TextStyle(color: Colors.white24),
+                enabledBorder: UnderlineInputBorder(borderSide: BorderSide(color: Colors.white24)),
+              ),
+            ),
+            const SizedBox(height: 16),
             TextField(
               controller: _julesKeyController,
               obscureText: _obscureJules,
