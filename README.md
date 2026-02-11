@@ -1,16 +1,44 @@
-# jules_command_center
+# Jules Command Center
 
-A new Flutter project.
+The **Jules Command Center** is a Cyberpunk-themed Flutter application designed for secure management of your tasks and sessions. It features a dark neon interface and integrates with Google's Gemini AI to analyze your directives.
+
+## Features
+
+- **Cyberpunk UI**: A sleek, dark interface with neon blue accents (`#0D1117`).
+- **Secure Settings**: Safely store your `Jules API Key` and `Gemini API Key` using encrypted storage.
+- **Session Monitoring**: View active sessions fetched from the Jules network.
+- **AI Task Analysis**: Input new tasks and receive instant priority analysis powered by Gemini AI.
+- **Automated Builds**: The app is automatically built into an APK on every push to the `main` branch.
 
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+### Prerequisites
 
-A few resources to get you started if this is your first Flutter project:
+- Flutter SDK
+- Android Studio or VS Code with Flutter extensions
+- A Google Gemini API Key
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+### Installation
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+1. Clone the repository.
+2. Run `flutter pub get` to install dependencies.
+3. Run `flutter run` to launch the app on your connected device or emulator.
+
+## How to Download the Android App
+
+This project uses **GitHub Actions** to automatically build the Android APK. You do not need to build it manually if you just want to install it.
+
+1. Go to the **Actions** tab in this GitHub repository.
+2. Click on the latest workflow run titled **"Build APK"**.
+3. Scroll down to the **Artifacts** section at the bottom of the page.
+4. Click on **`jules-command-center-apk`** to download the zip file.
+5. Extract the zip file to find `app-release.apk`.
+6. Transfer the APK to your Android device and install it.
+
+## Configuration
+
+To use the AI features, you must enter your API keys in the app:
+
+1. Tap the **Secure Settings** icon (shield) in the top right corner.
+2. Enter your **Jules API Key** and **Gemini API Key**.
+3. Tap **SAVE ENCRYPTED**.
