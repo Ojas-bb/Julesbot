@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:google_generative_ai/google_generative_ai.dart';
@@ -53,7 +54,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
   GenerativeModel? _geminiModel;
 
   // Placeholder URL - in a real app this would be configurable or pointing to a real backend
-  static const String _baseUrl = 'http://10.0.2.2:8080';
+  String get _baseUrl {
+    if (Platform.isAndroid) {
+      return 'http://10.0.2.2:8080';
+    }
+    return 'http://localhost:8080';
+  }
 
   @override
   void initState() {
