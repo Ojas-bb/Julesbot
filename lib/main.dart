@@ -54,7 +54,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
   GenerativeModel? _geminiModel;
 
   // Placeholder URL - in a real app this would be configurable or pointing to a real backend
-  String _baseUrl = Platform.isAndroid ? 'http://10.0.2.2:8080' : 'http://localhost:8080';
+  String get _baseUrl {
+    if (Platform.isAndroid) {
+      return 'http://10.0.2.2:8080';
+    }
+    return 'http://localhost:8080';
+  }
 
   @override
   void initState() {
